@@ -35,3 +35,11 @@ Die bereitgestellte Webseite zeigte laut Nutzer-Screenshot den Release-Katalog
 mit einem freigegebenen Full-Image und gesperrten Update-/App-Images an.
 Status: [Q]. Controller: unabhängig. Quelle: Nutzerrückmeldung im Chat,
 [Quellstand](https://github.com/Knipsknirps/sticky-web-flasher/blob/d7a6185161de9724a66335d4dff7eecc962ec06d/worker/catalog.js).
+
+## 2026-12-28 MCP-Verbindung zur Cloud (sticky-web-flasher@d7a6185161de9724a66335d4dff7eecc962ec06d)
+
+Eine persönliche Copilot-Cloud-Sitzung erreichte den MCP-Endpunkt des Workers.
+Der Worker antwortete laut Nutzerprotokoll mit HTTP 401; die Anmeldung ist damit
+noch nicht bestätigt. Status: [Q]. Controller: unabhängig.
+Quelle: Nutzerrückmeldung im Chat,
+[Authentifizierungs-Quellstand](https://github.com/Knipsknirps/sticky-web-flasher/blob/d7a6185161de9724a66335d4dff7eecc962ec06d/worker/index.js).

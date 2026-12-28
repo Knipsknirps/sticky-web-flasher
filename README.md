@@ -52,9 +52,9 @@ Flash-Verschlüsselungs-Management ist implementiert.
    ihn lesen darf. Die Seite muss geöffnet und das Gerät verbunden bleiben.
 4. Unter [Copilot Customize](https://github.com/copilot) einen persönlichen
    HTTP-MCP-Server mit der URL `https://<worker-domain>/mcp` hinzufügen.
-   Das persönliche MCP-Secret `COPILOT_MCP_STICKY_AUTH` enthält `Bearer `
-   gefolgt vom **MCP**-Schlüssel; der Header `Authorization` verweist auf
-   `$COPILOT_MCP_STICKY_AUTH`. Das Secret nicht mit dem Browser-Schlüssel
+   Das persönliche MCP-Secret `COPILOT_MCP_STICKY_AUTH` enthält den
+   **MCP**-Schlüssel ohne Präfix. Der Header `Authorization` enthält
+   `Bearer $COPILOT_MCP_STICKY_AUTH`. Das Secret nicht mit dem Browser-Schlüssel
    verwechseln. Die [GitHub-Anleitung](https://docs.github.com/en/copilot/concepts/customizations/mcp?tool=webui)
    beschreibt persönliche Server und Organisationsfreigaben.
 
