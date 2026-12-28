@@ -1,0 +1,9 @@
+node_modules/
+.wrangler/
+public/app.js
+public/app.js.LEGAL.txt
+public/licenses/
+.dev.vars
+.env
+.env.*
+!.env.example

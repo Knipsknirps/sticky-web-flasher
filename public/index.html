@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Sticky Web Flasher</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Sticky Web Flasher</h1>
+    <p>Flasht geprüfte Releases über USB. Bestehende Firmware und Daten können überschrieben werden.</p>
+    <p id="status" role="status">Nicht verbunden</p>
+    <section>
+      <h2>Gerät und Monitor</h2>
+      <button id="connect">Sticky verbinden</button>
+      <button id="disconnect" disabled>Trennen</button>
+      <label>Baudrate <input id="baud" type="number" value="115200" min="1200" max="2000000"></label>
+      <pre id="log" aria-label="Serielle Ausgabe"></pre>
+    </section>
+    <section>
+      <h2>Firmware-Releases</h2>
+      <button id="refresh">Releases laden</button>
+      <p>Ungeprüfte Images sind sichtbar, können aber nicht geflasht werden.</p>
+      <div id="releases"></div>
+    </section>
+    <section>
+      <h2>Cloud-Verbindung</h2>
+      <p>Der Browser muss geöffnet bleiben. Serieller Output wird nur bei aktiver Freigabe übermittelt.</p>
+      <label>Browser-Schlüssel <input id="token" type="password" autocomplete="off"></label>
+      <button id="cloud">Cloud verbinden</button>
+      <button id="cloud-stop" disabled>Cloud trennen</button>
+      <label><input id="share" type="checkbox" disabled> Seriellen Output für diese Sitzung freigeben</label>
+      <p id="cloud-status" role="status">Nicht verbunden</p>
+    </section>
+  </main>
+  <dialog id="flash-dialog">
+    <h2>Flash-Anfrage bestätigen</h2>
+    <p id="flash-request"></p>
+    <p>Firmware, Partitionen und persönliche Daten können überschrieben werden.</p>
+    <button id="approve-flash">Flashen</button>
+    <button id="reject-flash">Ablehnen</button>
+  </dialog>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "sticky-web-flasher",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild web/app.js --bundle --format=esm --outfile=public/app.js --legal-comments=linked && node scripts/licenses.js",
+    "test": "node --test",
+    "check": "npm run test && npm run build",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run check && wrangler deploy"
+  },
+  "dependencies": {
+    "@espressif/esptool-js": "0.8.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "patch-package": "8.0.1",
+    "wrangler": "4.177.0"
+  }
+}
