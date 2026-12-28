@@ -25,6 +25,12 @@ Controller: unabhängig.
 Quelle: [Bridge-Tests](https://github.com/Knipsknirps/sticky-web-flasher/blob/d7a6185161de9724a66335d4dff7eecc962ec06d/test/bridge.test.js),
 [Worker-Tests](https://github.com/Knipsknirps/sticky-web-flasher/blob/d7a6185161de9724a66335d4dff7eecc962ec06d/test/worker.test.js).
 
+Ein lokaler MCP-Referenzclient (TypeScript-SDK 1.32.3) konnte sich mit dem Worker verbinden, die
+Werkzeuge auflisten und `list_firmware` ausführen. Dies belegt noch nicht die
+Verfügbarkeit in Copilot-Cloud-Sitzungen. Status: [SIM]. Controller: unabhängig.
+Quelle: [Worker-Quellstand](https://github.com/Knipsknirps/sticky-web-flasher/blob/d7a6185161de9724a66335d4dff7eecc962ec06d/worker/index.js),
+[MCP-TypeScript-SDK 1.32.3](https://www.npmjs.com/package/@modelcontextprotocol/sdk/v/1.32.3).
+
 Die bereitgestellte Webseite zeigte laut Nutzer-Screenshot den Release-Katalog
 mit einem freigegebenen Full-Image und gesperrten Update-/App-Images an.
 Status: [Q]. Controller: unabhängig. Quelle: Nutzerrückmeldung im Chat,
