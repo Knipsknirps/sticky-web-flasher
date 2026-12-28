@@ -4,9 +4,11 @@ Browser-Flasher und serieller Monitor für das Seeed reTerminal Sticky. Ein
 Cloudflare Worker verbindet die geöffnete Browserseite über MCP mit persönlichen
 Copilot-Cloud-Sitzungen. Der interne Sticky-Launcher ist ein anderes Projekt.
 
-**Status:** Prototyp. Katalog, Browser-Oberfläche und Cloud-Brücke wurden lokal
-mit simuliertem seriellen Gerät geprüft, nicht auf echter Sticky-Hardware oder
-in einer bereitgestellten Cloud-Session. Vor dem Flashen wichtige Daten sichern:
+**Flasher öffnen:** [sticky-web-flasher.marco-maass.workers.dev](https://sticky-web-flasher.marco-maass.workers.dev/)
+
+**Status:** Prototyp. Der serielle Monitor und die freigegebene Ausgabe in einer
+Copilot-Cloud-Sitzung wurden laut Nutzer mit einem Sticky mit SSD1677 getestet.
+Ein Flash-Vorgang auf echter Hardware wurde noch nicht getestet. Vor dem Flashen wichtige Daten sichern:
 vollständige Images können Firmware, Partitionen und gespeicherte Daten ersetzen.
 
 ## Bedienung

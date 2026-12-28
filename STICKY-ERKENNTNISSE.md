@@ -59,3 +59,11 @@ Ein Flash-Vorgang wurde nicht durchgeführt. Status: [HW] (Nutzerbericht).
 Controller: SSD1677. Quelle: Nutzerrückmeldung im Chat,
 [Browser-Quellstand](https://github.com/Knipsknirps/sticky-web-flasher/blob/d7a6185161de9724a66335d4dff7eecc962ec06d/web/app.js),
 [MCP-Werkzeuge](https://github.com/Knipsknirps/sticky-web-flasher/blob/d7a6185161de9724a66335d4dff7eecc962ec06d/worker/index.js).
+
+## 2026-12-28 Persönlicher MCP-Zugang über Repository-Grenzen (sticky-web-flasher@d7a6185161de9724a66335d4dff7eecc962ec06d)
+
+Der persönliche MCP-Server ist nicht an das Flasher-Repository gebunden;
+seine Verfügbarkeit hängt von Cloud-Sitzung und Konto- bzw.
+Organisationskonfiguration ab. Status: [Q]. Controller: unabhängig.
+Quelle: [GitHub-Dokumentation](https://github.com/github/docs/blob/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/copilot/concepts/customizations/mcp.md),
+[Flasher-Anleitung](https://github.com/Knipsknirps/sticky-web-flasher/blob/d7a6185161de9724a66335d4dff7eecc962ec06d/README.md).
