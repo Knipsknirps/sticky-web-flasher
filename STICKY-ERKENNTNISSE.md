@@ -15,3 +15,17 @@ Persönliche MCP-Server können sitzungsübergreifend für Cloud-Sandboxes
 konfiguriert werden; Organisationsfreigaben und die Art der Ausführungsumgebung
 beeinflussen die Verfügbarkeit. Status: [Q]. Controller: unabhängig.
 Quelle: [GitHub-Dokumentation](https://github.com/github/docs/blob/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/copilot/concepts/customizations/mcp.md).
+
+## 2026-12-28 Cloud-Brücke und Release-Anzeige (sticky-web-flasher@d7a6185161de9724a66335d4dff7eecc962ec06d)
+
+Lokale Tests prüfen die explizite Freigabe serieller Daten, das Verfallen von
+Flash-Anfragen bei Verbindungsverlust und das Ablehnen ungeprüfter Images.
+Ein Browser-Test verwendete ein simuliertes serielles Gerät. Status: [SIM].
+Controller: unabhängig.
+Quelle: [Bridge-Tests](https://github.com/Knipsknirps/sticky-web-flasher/blob/d7a6185161de9724a66335d4dff7eecc962ec06d/test/bridge.test.js),
+[Worker-Tests](https://github.com/Knipsknirps/sticky-web-flasher/blob/d7a6185161de9724a66335d4dff7eecc962ec06d/test/worker.test.js).
+
+Die bereitgestellte Webseite zeigte laut Nutzer-Screenshot den Release-Katalog
+mit einem freigegebenen Full-Image und gesperrten Update-/App-Images an.
+Status: [Q]. Controller: unabhängig. Quelle: Nutzerrückmeldung im Chat,
+[Quellstand](https://github.com/Knipsknirps/sticky-web-flasher/blob/d7a6185161de9724a66335d4dff7eecc962ec06d/worker/catalog.js).
