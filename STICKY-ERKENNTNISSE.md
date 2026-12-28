@@ -40,6 +40,12 @@ Status: [Q]. Controller: unabhängig. Quelle: Nutzerrückmeldung im Chat,
 
 Eine persönliche Copilot-Cloud-Sitzung erreichte den MCP-Endpunkt des Workers.
 Der Worker antwortete laut Nutzerprotokoll mit HTTP 401; die Anmeldung ist damit
-noch nicht bestätigt. Status: [Q]. Controller: unabhängig.
+für diesen Aufruf fehlgeschlagen. Status: [Q]. Controller: unabhängig.
 Quelle: Nutzerrückmeldung im Chat,
 [Authentifizierungs-Quellstand](https://github.com/Knipsknirps/sticky-web-flasher/blob/d7a6185161de9724a66335d4dff7eecc962ec06d/worker/index.js).
+
+Nach dem Einrichten der Produktions-Runtime-Secrets lieferte eine neue
+Copilot-Cloud-Sitzung laut Nutzer die erwartete Antwort von `list_firmware`.
+Serieller Zugriff und Flashen auf echter Hardware sind damit nicht belegt.
+Status: [Q]. Controller: unabhängig. Quelle: Nutzerrückmeldung im Chat,
+[MCP-Werkzeug](https://github.com/Knipsknirps/sticky-web-flasher/blob/d7a6185161de9724a66335d4dff7eecc962ec06d/worker/index.js).
