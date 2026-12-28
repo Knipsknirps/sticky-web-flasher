@@ -49,3 +49,13 @@ Copilot-Cloud-Sitzung laut Nutzer die erwartete Antwort von `list_firmware`.
 Serieller Zugriff und Flashen auf echter Hardware sind damit nicht belegt.
 Status: [Q]. Controller: unabhängig. Quelle: Nutzerrückmeldung im Chat,
 [MCP-Werkzeug](https://github.com/Knipsknirps/sticky-web-flasher/blob/d7a6185161de9724a66335d4dff7eecc962ec06d/worker/index.js).
+
+## 2026-12-28 Serielle Cloud-Ausgabe (sticky-web-flasher@d7a6185161de9724a66335d4dff7eecc962ec06d)
+
+Laut Nutzer zeigte der Browser serielle Ausgabe des angeschlossenen Sticky;
+nach ausdrücklicher Freigabe meldete ein neuer Copilot-Cloud-Chat das Gerät
+online und gab mit `read_serial` eine Zusammenfassung der Boot-Ausgabe aus.
+Ein Flash-Vorgang wurde nicht durchgeführt. Status: [HW] (Nutzerbericht).
+Controller: SSD1677. Quelle: Nutzerrückmeldung im Chat,
+[Browser-Quellstand](https://github.com/Knipsknirps/sticky-web-flasher/blob/d7a6185161de9724a66335d4dff7eecc962ec06d/web/app.js),
+[MCP-Werkzeuge](https://github.com/Knipsknirps/sticky-web-flasher/blob/d7a6185161de9724a66335d4dff7eecc962ec06d/worker/index.js).
