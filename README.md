@@ -24,8 +24,9 @@ zurückgesetzt werden.
 Repositories von `Knipsknirps`, einschließlich Vorabversionen. Images müssen
 exakt nach Release, Name, Größe und SHA-256 freigegeben sein. Freigegeben
 sind `crossplay-backgammon/v0.1.0/firmware-sticky-full.bin`,
-`Sticky-Zork/v0.2.0/sticky-zork-standalone.bin` und
-`Sticky-Backgammon/v0.2.0/sticky_backgammon.bin`, jeweils bei `0x0`. Die beiden
+`Sticky-Zork/v0.2.0/sticky-zork-standalone.bin`,
+`Sticky-Zork/v0.2.1/sticky-zork-standalone.bin` und
+`Sticky-Backgammon/v0.2.0/sticky_backgammon.bin`, jeweils bei `0x0`. Die
 Vorabversionen wurden laut Nutzer auf SSD1677-Hardware getestet; SSD2677 ist
 nicht getestet. Nicht freigegebene Images werden nicht angezeigt und bleiben
 gesperrt. Die Liste der

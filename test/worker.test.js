@@ -87,6 +87,29 @@ test("hardware-tested prereleases are approved only for their pinned assets", as
   }
 });
 
+test("Sticky-Zork v0.2.1 catalog includes only the approved release image", async () => {
+  const info = approved.find(item => item.repo === "Sticky-Zork" && item.tag === "v0.2.1");
+  assert.ok(info);
+  const fetcher = async url => {
+    if (url.includes("/users/")) return Response.json([{ name: "Sticky-Zork" }]);
+    return Response.json([{
+      tag_name: "v0.2.1", prerelease: true,
+      assets: [
+        { name: "sticky-zork-standalone.bin", size: 33554432,
+          digest: "sha256:b70d0284728e98ab7ee56934cecae7e5609e1e5c8fa585b0ccb2ccbea9e30559" },
+        { ...info, size: info.size + 1 },
+        { ...info, digest: "sha256:incorrect" }
+      ]
+    }]);
+  };
+  const entries = await catalog(fetcher);
+  assert.equal(entries.length, 1);
+  assert.equal(entries[0].id, "Sticky-Zork/v0.2.1/sticky-zork-standalone.bin");
+  assert.equal(entries[0].prerelease, true);
+  assert.equal(entries[0].approved, true);
+  assert.equal(entries[0].offset, 0);
+});
+
 test("oversized authenticated payloads are rejected", async () => {
   const env = setup();
   const result = await post(env, "/api/bridge", browserToken, { type: "heartbeat", text: "x".repeat(20000) });

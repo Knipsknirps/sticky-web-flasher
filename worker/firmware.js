@@ -16,6 +16,14 @@ export const approved = [{
   offset: 0,
   source: "https://github.com/Knipsknirps/Sticky-Zork/releases/tag/v0.2.0"
 }, {
+  repo: "Sticky-Zork",
+  tag: "v0.2.1",
+  name: "sticky-zork-standalone.bin",
+  size: 33554432,
+  digest: "sha256:b70d0284728e98ab7ee56934cecae7e5609e1e5c8fa585b0ccb2ccbea9e30559",
+  offset: 0,
+  source: "https://github.com/Knipsknirps/Sticky-Zork/releases/tag/v0.2.1"
+}, {
   repo: "Sticky-Backgammon",
   tag: "v0.2.0",
   name: "sticky_backgammon.bin",
