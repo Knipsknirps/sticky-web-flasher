@@ -20,14 +20,15 @@ Die serielle Konsole verwendet zunächst 115200 Baud; ihre Ausgabe kann
 vertrauliche Informationen enthalten. Beim Öffnen oder Flashen kann das Gerät
 zurückgesetzt werden.
 
-**Releases laden** zeigt `.bin`-Assets aus allen öffentlichen Repositories von
-`Knipsknirps`, einschließlich Forks und Vorabversionen. Nur exakt nach Release,
-Name, Größe und SHA-256 freigegebene Images können geflasht werden. Freigegeben
+**Releases laden** zeigt nur freigegebene `.bin`-Assets aus öffentlichen
+Repositories von `Knipsknirps`, einschließlich Vorabversionen. Images müssen
+exakt nach Release, Name, Größe und SHA-256 freigegeben sein. Freigegeben
 sind `crossplay-backgammon/v0.1.0/firmware-sticky-full.bin`,
 `Sticky-Zork/v0.2.0/sticky-zork-standalone.bin` und
 `Sticky-Backgammon/v0.2.0/sticky_backgammon.bin`, jeweils bei `0x0`. Die beiden
 Vorabversionen wurden laut Nutzer auf SSD1677-Hardware getestet; SSD2677 ist
-nicht getestet. Andere Update- und App-Images bleiben gesperrt. Die Liste der
+nicht getestet. Nicht freigegebene Images werden nicht angezeigt und bleiben
+gesperrt. Die Liste der
 Freigaben liegt in `worker/firmware.js`. Erweiterungen benötigen eine überprüfbare
 Quelle für Gerät, Image-Art und Offset. Niemals einen Offset aus einem Dateinamen
 ableiten. Der Browser prüft vor dem Flashen Größe, SHA-256, Chipfamilie und

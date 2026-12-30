@@ -91,7 +91,7 @@ async function loadReleases() {
   if (!response.ok) throw new Error(body.error || `HTTP ${response.status}`);
   releases = body;
   $("releases").textContent = "";
-  if (!releases.length) $("releases").textContent = "Keine .bin-Releases gefunden.";
+  if (!releases.length) $("releases").textContent = "Keine freigegebenen Releases gefunden.";
   for (const asset of releases) {
     const container = document.createElement("div");
     container.className = "release";

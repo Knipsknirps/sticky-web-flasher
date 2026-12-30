@@ -29,12 +29,13 @@ export async function catalog(fetcher = fetch) {
       for (const asset of release.assets || []) {
         if (!asset.name.toLowerCase().endsWith(".bin")) continue;
         const info = matchAsset(repo.name, release.tag_name, asset);
+        if (!info) continue;
         firmware.push({
           id: idOf({ repo: repo.name, tag: release.tag_name, name: asset.name }),
           repository: repo.name, release: release.tag_name, name: asset.name,
           prerelease: release.prerelease, size: asset.size, digest: asset.digest,
-          releaseUrl: release.html_url, approved: !!info,
-          offset: info?.offset ?? null
+          releaseUrl: release.html_url, approved: true,
+          offset: info.offset
         });
       }
     }

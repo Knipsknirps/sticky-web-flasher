@@ -80,7 +80,8 @@ test("hardware-tested prereleases are approved only for their pinned assets", as
   const entries = await catalog(fetcher);
   for (const item of targets) {
     const matches = entries.filter(entry => entry.repository === item.repo);
-    assert.deepEqual(matches.map(entry => entry.approved), [true, false, false]);
+    assert.equal(matches.length, 1);
+    assert.equal(matches[0].approved, true);
     assert.equal(matches[0].offset, 0);
     assert.equal(matches[0].prerelease, true);
   }

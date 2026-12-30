@@ -73,21 +73,19 @@ test("firmware approval matches exact release, size and digest", () => {
   assert.equal(matchAsset(info.repo, "different-tag", info), null);
 });
 
-test("catalog includes prereleases and blocks unapproved assets", async () => {
+test("catalog includes approved prereleases and excludes unapproved assets and drafts", async () => {
   const info = approved[0];
   const mockFetch = async url => {
     if (url.includes("/users/")) return Response.json([{ name: info.repo }]);
     return Response.json([{
       tag_name: info.tag, prerelease: true, html_url: "https://example.test/release",
       assets: [info, { name: "update.bin", size: 5, digest: null }, { name: "notes.txt" }]
-    }]);
+    }, { tag_name: info.tag, draft: true, assets: [info] }]);
   };
   const items = await catalog(mockFetch);
-  assert.equal(items.length, 2);
+  assert.equal(items.length, 1);
   assert.equal(items[0].approved, true);
   assert.equal(items[0].prerelease, true);
-  assert.equal(items[1].approved, false);
-  assert.equal(items[1].offset, null);
 });
 
 test("catalog propagates GitHub failures", async () => {
