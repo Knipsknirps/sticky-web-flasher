@@ -4,6 +4,7 @@ import { timingSafeEqual } from "node:crypto";
 import worker from "../worker/index.js";
 import { Bridge } from "../worker/bridge.js";
 import { approved, idOf } from "../worker/firmware.js";
+import { catalog } from "../worker/catalog.js";
 
 if (!crypto.subtle.timingSafeEqual) crypto.subtle.timingSafeEqual = (a, b) => timingSafeEqual(a, b);
 const mcpToken = "a".repeat(32);
@@ -55,6 +56,34 @@ test("MCP exposes pinned assets and signals inaccessible serial output", async (
   assert.equal(JSON.parse(list.body.result.content[0].text)[0].id, idOf(approved[0]));
   const serial = await call(env, "read_serial");
   assert.equal(serial.body.result.isError, true);
+});
+
+test("hardware-tested prereleases are approved only for their pinned assets", async () => {
+  const targets = approved.filter(item =>
+    ["Sticky-Zork", "Sticky-Backgammon"].includes(item.repo) && item.tag === "v0.2.0");
+  assert.equal(targets.length, 2);
+  const fetcher = async url => {
+    if (url.includes("/users/")) {
+      return Response.json(targets.map(item => ({ name: item.repo })));
+    }
+    const item = targets.find(entry => url.includes(`/repos/Knipsknirps/${entry.repo}/`));
+    assert.ok(item);
+    return Response.json([{
+      tag_name: item.tag, prerelease: true,
+      assets: [
+        { name: item.name, size: item.size, digest: item.digest },
+        { name: item.name, size: item.size + 1, digest: item.digest },
+        { name: item.name, size: item.size, digest: "sha256:incorrect" }
+      ]
+    }]);
+  };
+  const entries = await catalog(fetcher);
+  for (const item of targets) {
+    const matches = entries.filter(entry => entry.repository === item.repo);
+    assert.deepEqual(matches.map(entry => entry.approved), [true, false, false]);
+    assert.equal(matches[0].offset, 0);
+    assert.equal(matches[0].prerelease, true);
+  }
 });
 
 test("oversized authenticated payloads are rejected", async () => {
